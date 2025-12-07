@@ -18,34 +18,34 @@ Développer une application complète de gestion de bibliothèque basée sur une
 ### Architecture Complète (6 Services + 1 Gateway + 1 Discovery)
 
 1. **Eureka Discovery Server** (8761)
-   - Service de découverte centralisé
-   - Tous les services s'y enregistrent
+    - Service de découverte centralisé
+    - Tous les services s'y enregistrent
 
 2. **API Gateway** (8080)
-   - Point d'entrée unique
-   - Route toutes les requêtes
+    - Point d'entrée unique
+    - Route toutes les requêtes
 
 3. **Auth Service** (8081) - **JWT**
-   - Authentification et autorisation
-   - Génération de tokens JWT
-   - Inscription/Connexion
+    - Authentification et autorisation
+    - Génération de tokens JWT
+    - Inscription/Connexion
 
 4. **Catalog Service** (8082)
-   - Gestion du catalogue de livres
-   - CRUD, recherche, gestion des copies
+    - Gestion du catalogue de livres
+    - CRUD, recherche, gestion des copies
 
 5. **Borrowing Service** (8083) - **RabbitMQ**
-   - Gestion des emprunts
-   - Communication avec Catalog via Feign
-   - Envoi de messages RabbitMQ
+    - Gestion des emprunts
+    - Communication avec Catalog via Feign
+    - Envoi de messages RabbitMQ
 
 6. **Notification Service** (8084) - **WebFlux**
-   - Service réactif
-   - Consomme les messages RabbitMQ
-   - Traitement asynchrone non-bloquant
+    - Service réactif
+    - Consomme les messages RabbitMQ
+    - Traitement asynchrone non-bloquant
 
 7. **Contract Tests**
-   - Tests de contrat pour valider les API
+    - Tests de contrat pour valider les API
 
 ---
 
@@ -148,8 +148,8 @@ Chaque service contient :
    ```
 
 3. **Vérifier** :
-   - Eureka : http://localhost:8761
-   - API Gateway : http://localhost:8080
+    - Eureka : http://localhost:8761
+    - API Gateway : http://localhost:8080
 
 ---
 

@@ -1,38 +1,29 @@
-server:
-  port: 8080
+  package com.library.auth.controller;
+    
+    import com.library.auth.dto.AuthResponse;
+    import com.library.auth.dto.LoginRequest;
+    import com.library.auth.dto.RegisterRequest;
+    import com.library.auth.service.AuthService;
+    import org.springframework.beans.factory.annotation.Autowired;
+    import org.springframework.http.ResponseEntity;
+    import org.springframework.web.bind.annotation.*;
+    
+    @RestController
+    @RequestMapping("/auth")
+    public class AuthController {
 
-spring:
-  application:
-    name: api-gateway
-  cloud:
-    gateway:
-      routes:
-        - id: auth-service
-          uri: lb://auth-service
-          predicates:
-            - Path=/api/auth/**
-          filters:
-            - StripPrefix=2
-        - id: catalog-service
-          uri: lb://catalog-service
-          predicates:
-            - Path=/api/catalog/**
-          filters:
-            - StripPrefix=2
-        - id: borrowing-service
-          uri: lb://borrowing-service
-          predicates:
-            - Path=/api/borrowing/**
-          filters:
-            - StripPrefix=2
-        - id: notification-service
-          uri: lb://notification-service
-          predicates:
-            - Path=/api/notifications/**
-          filters:
-            - StripPrefix=2
+    @Autowired
+    private AuthService authService;
 
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
+    @PostMapping("/register")
+    public ResponseEntity<AuthResponse> register(@RequestBody RegisterRequest request) {
+    AuthResponse response = authService.register(request);
+    return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
+    AuthResponse response = authService.login(request);
+    return ResponseEntity.ok(response);
+    }
+  }

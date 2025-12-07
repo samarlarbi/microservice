@@ -8,15 +8,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 @FeignClient(name = "catalog-service")
 public interface CatalogClient {
-    @GetMapping("/catalog/books/{id}")
+    @GetMapping("/books/{id}")
     BookDTO getBookById(@PathVariable Long id);
 
-    @GetMapping("/catalog/books/{id}/available")
+    @GetMapping("/books/{id}/available")
     Boolean isBookAvailable(@PathVariable Long id);
 
-    @PostMapping("/catalog/books/{id}/decrement")
+    @PostMapping("/books/{id}/decrement")
     void decrementAvailableCopies(@PathVariable Long id);
 
-    @PostMapping("/catalog/books/{id}/increment")
+    @PostMapping("/books/{id}/increment")
     void incrementAvailableCopies(@PathVariable Long id);
 }

@@ -1,6 +1,7 @@
 package com.library.borrowing.service;
 
 import com.library.borrowing.client.CatalogClient;
+import com.library.borrowing.config.RabbitMQConfig;
 import com.library.borrowing.dto.BookDTO;
 import com.library.borrowing.dto.BorrowingDTO;
 import com.library.borrowing.dto.BorrowingRequest;
@@ -9,6 +10,7 @@ import com.library.borrowing.model.Borrowing;
 import com.library.borrowing.model.BorrowingStatus;
 import com.library.borrowing.repository.BorrowingRepository;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,14 +53,17 @@ public class BorrowingService {
 
         catalogClient.decrementAvailableCopies(request.getBookId());
 
+        // Convert LocalDate to String pour RabbitMQ
         NotificationMessage notification = new NotificationMessage(
                 request.getUsername(),
                 request.getBookId(),
                 book.getTitle(),
-                borrowing.getBorrowDate(),
-                borrowing.getDueDate(),
+                borrowing.getBorrowDate() != null ? borrowing.getBorrowDate().toString() : null,
+                borrowing.getDueDate() != null ? borrowing.getDueDate().toString() : null,
                 "BORROW"
         );
+        rabbitTemplate.setMessageConverter(new Jackson2JsonMessageConverter());
+
         rabbitTemplate.convertAndSend(RabbitMQConfig.NOTIFICATION_QUEUE, notification);
 
         return convertToDTO(borrowing);
@@ -81,14 +86,18 @@ public class BorrowingService {
 
         BookDTO book = catalogClient.getBookById(borrowing.getBookId());
 
+        // Convert LocalDate to String pour RabbitMQ
         NotificationMessage notification = new NotificationMessage(
                 borrowing.getUsername(),
                 borrowing.getBookId(),
                 book != null ? book.getTitle() : "Unknown",
-                borrowing.getBorrowDate(),
-                borrowing.getDueDate(),
+                borrowing.getBorrowDate() != null ? borrowing.getBorrowDate().toString() : null,
+                borrowing.getDueDate() != null ? borrowing.getDueDate().toString() : null,
                 "RETURN"
         );
+
+        rabbitTemplate.setMessageConverter(new Jackson2JsonMessageConverter());
+
         rabbitTemplate.convertAndSend(RabbitMQConfig.NOTIFICATION_QUEUE, notification);
 
         return convertToDTO(borrowing);

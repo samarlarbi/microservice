@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 
 @RestController
-@RequestMapping("/notifications")
+@RequestMapping("/")
 public class NotificationController {
 
     @Autowired
